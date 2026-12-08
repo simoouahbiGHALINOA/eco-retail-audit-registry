@@ -1,0 +1,12 @@
+[package]
+name = "eco-retail-audit-registry"
+version = "1.0.0"
+edition = "2024"
+
+[lib]
+name = "eco_retail_audit_registry"
+path = "src/lib.rs"
+
+[[bin]]
+name = "eco-retail-audit-registry"
+path = "src/main.rs"
