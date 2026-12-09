@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tamper-evident retail audit event registry using a SHA-256 digest chain.">
+  <title>Retail Audit Registry</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #382d25; background: #f8f5f0; }
+    body { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.65; }
+    header, section { background: #fff; border: 1px solid #e8dfd3; border-radius: 14px; padding: 1.5rem; margin-bottom: 1rem; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -.04em; }
+    h2 { margin-top: 0; color: #8a4c24; }
+    .eyebrow { color: #9c5e33; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+    code { background: #f7efe7; border-radius: 4px; padding: .12rem .35rem; }
+    a { color: #8a4c24; }
+    footer { padding: .5rem; color: #76695f; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Retail integrity · Rust</p>
+    <h1>A clear trail for every event.</h1>
+    <p>An append-only event registry links retail records into a verifiable SHA-256 digest chain.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Linked records</h2>
+      <p>Each event records its sequence, caller-supplied time, actor, action, subject, and details. A versioned, length-prefixed encoding binds every field into the record digest.</p>
+    </section>
+    <section>
+      <h2>Integrity verification</h2>
+      <p>Verify sequence continuity, prior-event links, timestamp order, and recomputed digests. Imported chains are checked before acceptance; equal timestamps preserve their explicit append order.</p>
+    </section>
+    <section>
+      <h2>Honest trust boundaries</h2>
+      <p>Hash chaining detects edits when compared with a trusted chain head; it does not authenticate actors, sign events, or prevent truncation. Deployments should retain independent checkpoints and enforce write authorization.</p>
+      <p><a href="architecture.md">Read the architecture notes</a> · <a href="../README.md">Project README</a></p>
+    </section>
+  </main>
+  <footer>Cryptographic integrity supports auditability; it does not replace operational access controls.</footer>
+</body>
+</html>
