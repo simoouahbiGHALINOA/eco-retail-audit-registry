@@ -1,34 +1,55 @@
+<div align="center">
+
 # eco-retail-audit-registry
 
-An append-only retail event registry with a verifiable SHA-256 digest chain.
+**ECO-SYS | Retail Audit Registry**
 
-## Features
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-retail-audit-registry/blob/main/LICENSE)
+[![Technology: Rust](https://img.shields.io/badge/Technology-Rust-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-retail-audit-registry)
 
-- Records timestamped actor, action, subject, and detail fields in sequence.
-- Links each event to the previous digest; the first event is anchored to a fixed genesis marker.
-- Uses length-prefixed UTF-8 fields and a versioned domain separator to prevent ambiguous encodings.
-- Rejects empty identities and timestamp regressions; verifies imported entries before accepting them.
-- Detects changed event content, broken links, reordered sequences, and invalid timestamp order.
+</div>
 
-The registry is an integrity mechanism, not a signature or access-control system. Protecting who may append records and storing an independent trusted chain head are deployment responsibilities.
+---
 
-## Run
+## Overview
+
+**eco-retail-audit-registry** is the ECO-SYS project for audit and compliance records. It is maintained as
+an independent repository, with its own source, project identity, and release
+history. This README describes this repository specifically; it does not
+replace its project or claim features that are not implemented here.
+
+## Project layout
+
+- src/ - application or library source.
+- public/ - static assets, when used by this project.
+- .github/workflows/ - repository automation and CI.
+- LICENSE - the license terms applying to this repository.
+
+## Development
+
+The primary implementation technology is **Rust**.
 
 ```powershell
-cargo run
+cargo test
 ```
 
-## Validate
+Run the project-specific CI workflow before publishing changes. Add required
+credentials only through the host's secret manager; do not commit secrets.
 
-```powershell
-cargo fmt --all -- --check
-cargo clippy --all-targets -- -D warnings
-cargo test --all-targets
-cargo build --all-targets
-```
+## ECO-SYS integration
 
-## Architecture
+This project is maintained as part of the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem).
 
-See [docs/architecture.md](docs/architecture.md) for record encoding and chain verification. A tailored project overview is available at [docs/index.html](docs/index.html).
+## License
 
-SHA-256 is provided by the `sha2` crate. GitHub Actions validates formatting, lint, tests, and build. A separate Pages workflow can deploy the static `docs/` site when run by the repository owner.
+This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-retail-audit-registry/blob/main/LICENSE).
+See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+for related projects and shared tooling.
+
+---
+
+<div align="center">
+
+[Repository](https://github.com/simoouahbiGHALINOA/eco-retail-audit-registry) | [README](https://github.com/simoouahbiGHALINOA/eco-retail-audit-registry#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-retail-audit-registry/blob/main/LICENSE)
+
+</div>
